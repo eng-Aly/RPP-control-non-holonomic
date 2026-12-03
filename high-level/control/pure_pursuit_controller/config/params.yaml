@@ -1,0 +1,116 @@
+# Pure Pursuit Controller Parameters
+# Derived from nav2_regulated_pure_pursuit_controller
+pure_pursuit_controller:
+  ros__parameters:
+
+    # =========================
+    # Lookahead
+    # =========================
+    desired_linear_vel: 0.5
+
+    lookahead_dist: 0.6
+
+    min_lookahead_dist: 0.3
+
+    max_lookahead_dist: 0.9
+
+    lookahead_time: 1.5
+
+    use_velocity_scaled_lookahead: true
+
+    # =========================
+    # Velocity limits
+    # =========================
+    min_linear_vel: 0.05
+
+    max_linear_vel: 1.0
+
+    max_angular_vel: 0.5
+
+    max_linear_accel: 1.0
+
+    max_linear_decel: 1.0
+
+    # =========================
+    # Curvature regulation
+    # =========================
+    use_regulated_linear_vel_scaling: true
+
+    regulated_linear_scaling_min_radius: 0.90
+
+    regulated_linear_scaling_min_speed: 0.25
+
+    # =========================
+    # Rotate to heading
+    # =========================
+    use_rotate_to_heading: true
+
+    rotate_to_heading_min_angle: 0.785
+
+    rotate_to_heading_angular_vel_gain: 1.8
+
+    max_rotate_to_heading_angular_vel: 0.5
+
+    # =========================
+    # Goal tolerances
+    # =========================
+    goal_dist_tol: 1.0
+
+    goal_heading_tol: 0.50
+
+    # =========================
+    # System
+    # =========================
+    control_frequency: 20.0
+
+    robot_frame: "base_link"
+
+    map_frame: "odom"
+# Example configurations for different robot types:
+
+# ============================================================================
+# Fast moving robot (e.g., wheeled ground vehicle)
+# ============================================================================
+# pure_pursuit_controller:
+#   ros__parameters:
+#     lookahead_distance: 0.8
+#     use_velocity_scaled_lookahead: true
+#     lookahead_time: 2.0
+#     min_lookahead_distance: 0.5
+#     max_lookahead_distance: 2.5
+#     target_linear_velocity: 1.5
+#     goal_tolerance: 0.2
+#     control_frequency: 50.0
+#     robot_frame: 'base_link'
+#     map_frame: 'odom'
+
+
+# ============================================================================
+# Slow moving robot (e.g., small indoor robot)
+# ============================================================================
+# pure_pursuit_controller:
+#   ros__parameters:
+#     lookahead_distance: 0.3
+#     use_velocity_scaled_lookahead: true
+#     lookahead_time: 1.0
+#     min_lookahead_distance: 0.1
+#     max_lookahead_distance: 0.8
+#     target_linear_velocity: 0.3
+#     goal_tolerance: 0.1
+#     control_frequency: 30.0
+#     robot_frame: 'base_link'
+#     map_frame: 'odom'
+
+
+# ============================================================================
+# Static lookahead (no velocity scaling)
+# ============================================================================
+# pure_pursuit_controller:
+#   ros__parameters:
+#     lookahead_distance: 1.0
+#     use_velocity_scaled_lookahead: false
+#     target_linear_velocity: 0.5
+#     goal_tolerance: 0.15
+#     control_frequency: 50.0
+#     robot_frame: 'base_link'
+#     map_frame: 'odom'
